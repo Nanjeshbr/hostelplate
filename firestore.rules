@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function role() { return me().role; }
+    function isAdmin() { return signedIn() && role() == 'admin'; }
+    function isVerified() { return signedIn() && me().verified == true; }
+
+    // Users: anyone can create their own profile (never as admin, verified only for students).
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if request.auth.uid == uid
+                    && request.resource.data.role in ['student', 'mess', 'ngo']
+                    && request.resource.data.verified == (request.resource.data.role == 'student');
+      allow update: if (request.auth.uid == uid
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['fcmToken', 'name', 'phone', 'address', 'hostelName']))
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Listings: a verified mess creates and edits only its own listings; admin moderates.
+    match /listings/{id} {
+      allow read: if signedIn();
+      allow create: if isVerified() && role() == 'mess'
+                    && request.resource.data.messId == request.auth.uid
+                    && request.resource.data.status == 'AVAILABLE';
+      allow update, delete: if signedIn()
+                    && (resource.data.messId == request.auth.uid || isAdmin());
+    }
+
+    // Claims: only admin-verified NGOs can create; the mess of the listing decides.
+    match /claims/{id} {
+      allow read: if signedIn()
+                  && (resource.data.ngoId == request.auth.uid
+                      || resource.data.messId == request.auth.uid
+                      || isAdmin());
+      allow create: if isVerified() && role() == 'ngo'
+                    && request.resource.data.ngoId == request.auth.uid
+                    && request.resource.data.status == 'pending';
+      allow update: if signedIn() && resource.data.messId == request.auth.uid;
+    }
+
+    // Pledges: a student writes only their own pledges.
+    match /pledges/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && role() == 'student'
+                            && request.resource.data.studentId == request.auth.uid;
+    }
+
+    match /feedback/{id} {
+      allow read: if signedIn()
+                  && (resource.data.fromUid == request.auth.uid
+                      || resource.data.toUid == request.auth.uid
+                      || isAdmin());
+      allow create: if signedIn() && request.resource.data.fromUid == request.auth.uid;
+    }
+
+    // Reports: anyone signed in can report; only the admin reads / dismisses.
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid;
+      allow read, delete: if isAdmin();
+    }
+  }
+}
