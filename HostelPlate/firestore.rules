@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function role() { return me().role; }
+    function verified() { return me().verified == true; }
+
+    // users: sign-up may only create mess / student / ngo.
+    // Only students start verified; mess and NGO accounts wait for the admin.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if request.auth.uid == uid
+                    && request.resource.data.role in ['mess', 'student', 'ngo']
+                    && request.resource.data.verified == (request.resource.data.role == 'student');
+      allow update: if (request.auth.uid == uid
+                        && request.resource.data.role == resource.data.role
+                        && request.resource.data.verified == resource.data.verified)
+                    || role() == 'admin';
+    }
+
+    // listings: only verified mess accounts post; owner or admin edits; NGOs may only flag "reported".
+    match /listings/{id} {
+      allow read: if signedIn();
+      allow create: if role() == 'mess' && verified()
+                    && request.resource.data.messId == request.auth.uid;
+      allow update: if signedIn() && (
+            resource.data.messId == request.auth.uid
+         || role() == 'admin'
+         || (role() == 'ngo'
+             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reported'])));
+      allow delete: if signedIn() && (resource.data.messId == request.auth.uid || role() == 'admin');
+    }
+
+    // claims: only verified NGOs create; the two parties (and admin) read and update.
+    match /claims/{id} {
+      allow read: if signedIn() && (resource.data.ngoId == request.auth.uid
+                                 || resource.data.messId == request.auth.uid
+                                 || role() == 'admin');
+      allow create: if role() == 'ngo' && verified() && request.resource.data.ngoId == request.auth.uid;
+      allow update: if signedIn() && (resource.data.messId == request.auth.uid
+                                   || resource.data.ngoId == request.auth.uid);
+    }
+
+    // Skip-a-Meal pledges: students write, everyone signed in can count.
+    match /pledges/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn() && role() == 'student';
+    }
+
+    // Impact counters, written by the mess at handover.
+    match /stats/{doc}       { allow read: if signedIn(); allow write: if signedIn() && role() == 'mess'; }
+    match /hostelStats/{doc} { allow read: if signedIn(); allow write: if signedIn() && role() == 'mess'; }
+  }
+}

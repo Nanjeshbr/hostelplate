@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Skip-a-Meal pledge" android:textColor="@color/hp_green" android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+        android:text="Not eating in the mess today? Tell us, so the mess cooks less and wastes less."
+        android:textColor="@color/hp_muted" />
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swBreakfast"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="I will skip breakfast today" />
+    <TextView android:id="@+id/cBreakfast" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp" android:textColor="@color/hp_muted" android:textSize="12sp" />
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swLunch"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="I will skip lunch today" />
+    <TextView android:id="@+id/cLunch" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp" android:textColor="@color/hp_muted" android:textSize="12sp" />
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swDinner"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="I will skip dinner today" />
+    <TextView android:id="@+id/cDinner" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" android:textColor="@color/hp_muted" android:textSize="12sp" />
+    <TextView android:id="@+id/tvTotal" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="#FFF3DC" android:padding="12dp" android:textStyle="bold" />
+</LinearLayout>

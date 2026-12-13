@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+        <ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_marginTop="48dp"
+            android:src="@drawable/ic_launcher" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="HostelPlate" android:textColor="@color/hp_green" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="28dp" android:text="Every surplus plate finds a stomach, not a bin."
+            android:textColor="@color/hp_muted" />
+        <EditText android:id="@+id/etEmail" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Email address" android:inputType="textEmailAddress" />
+        <EditText android:id="@+id/etPass" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Password" android:inputType="textPassword" />
+        <Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="Sign in" />
+        <TextView android:id="@+id/tvRegister" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:padding="8dp" android:text="New here? Register"
+            android:textColor="@color/hp_green" android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

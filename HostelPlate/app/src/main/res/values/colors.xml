@@ -1,0 +1,8 @@
+<resources>
+    <color name="hp_green">#1F6F4A</color>
+    <color name="hp_green_light">#E6F4EC</color>
+    <color name="hp_amber">#F5A623</color>
+    <color name="hp_cream">#FFFDF7</color>
+    <color name="hp_text">#1D2B24</color>
+    <color name="hp_muted">#6B7A72</color>
+</resources>

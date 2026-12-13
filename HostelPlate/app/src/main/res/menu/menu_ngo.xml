@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_nearby" android:icon="@drawable/ic_place" android:title="Nearby" />
+    <item android:id="@+id/nav_claims" android:icon="@drawable/ic_check" android:title="Claims" />
+    <item android:id="@+id/nav_impact" android:icon="@drawable/ic_chart" android:title="Impact" />
+    <item android:id="@+id/nav_profile" android:icon="@drawable/ic_person" android:title="Profile" />
+</menu>

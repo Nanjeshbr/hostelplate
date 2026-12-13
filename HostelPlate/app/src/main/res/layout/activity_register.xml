@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" android:text="Create account" android:textColor="@color/hp_green"
+            android:textSize="26sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="I am a" />
+        <Spinner android:id="@+id/spRole" android:layout_width="match_parent" android:layout_height="48dp" />
+        <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Full name / organisation" android:inputType="textPersonName" />
+        <EditText android:id="@+id/etOrg" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Hostel name (mess / student) or NGO name" android:inputType="text" />
+        <EditText android:id="@+id/etEmail" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Email address" android:inputType="textEmailAddress" />
+        <EditText android:id="@+id/etPhone" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Phone" android:inputType="phone" />
+        <EditText android:id="@+id/etPass" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Password (min 6 characters)" android:inputType="textPassword" />
+        <Button android:id="@+id/btnRegister" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="Register" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:text="Mess and NGO accounts are activated after admin verification."
+            android:textColor="@color/hp_muted" android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

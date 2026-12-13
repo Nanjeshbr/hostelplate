@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Zero Hunger impact" android:textColor="@color/hp_green" android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:text="PLATES RESCUED" android:textColor="@color/hp_muted" android:textSize="12sp" />
+    <TextView android:id="@+id/tvPlates" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="0" android:textColor="@color/hp_green" android:textSize="48sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvDonations" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/hp_text" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+        android:text="HOSTEL LEADERBOARD" android:textColor="@color/hp_muted" android:textSize="12sp" />
+    <TextView android:id="@+id/tvBoard" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:lineSpacingExtra="6dp" android:textColor="@color/hp_text" android:textSize="16sp" />
+</LinearLayout>

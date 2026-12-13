@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.HostelPlate" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/hp_green</item>
+        <item name="colorSecondary">@color/hp_amber</item>
+        <item name="android:windowBackground">@color/hp_cream</item>
+        <item name="android:statusBarColor">@color/hp_green</item>
+    </style>
+</resources>
